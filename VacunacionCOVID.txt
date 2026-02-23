@@ -1,0 +1,58 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+class Program
+{
+    static void Main()
+    {
+        // Universo: 500 ciudadanos
+        HashSet<string> ciudadanos = new HashSet<string>();
+        for (int i = 1; i <= 500; i++)
+        {
+            ciudadanos.Add($"Ciudadano {i}");
+        }
+
+        // Conjunto vacunados con Pfizer (75)
+        HashSet<string> pfizer = new HashSet<string>();
+        for (int i = 1; i <= 75; i++)
+        {
+            pfizer.Add($"Ciudadano {i}");
+        }
+
+        // Conjunto vacunados con AstraZeneca (75)
+        HashSet<string> astrazeneca = new HashSet<string>();
+        for (int i = 50; i <= 124; i++)
+        {
+            astrazeneca.Add($"Ciudadano {i}");
+        }
+
+        // Operaciones de conjuntos
+        var noVacunados = ciudadanos.Except(pfizer.Union(astrazeneca));
+        var ambasDosis = pfizer.Intersect(astrazeneca);
+        var soloPfizer = pfizer.Except(astrazeneca);
+        var soloAstraZeneca = astrazeneca.Except(pfizer);
+
+        // Resultados
+        Console.WriteLine("CIUDADANOS NO VACUNADOS:");
+        Mostrar(noVacunados);
+
+        Console.WriteLine("\nCIUDADANOS CON AMBAS DOSIS:");
+        Mostrar(ambasDosis);
+
+        Console.WriteLine("\nCIUDADANOS SOLO PFIZER:");
+        Mostrar(soloPfizer);
+
+        Console.WriteLine("\nCIUDADANOS SOLO ASTRAZENECA:");
+        Mostrar(soloAstraZeneca);
+    }
+
+    static void Mostrar(IEnumerable<string> conjunto)
+    {
+        foreach (var c in conjunto)
+        {
+            Console.WriteLine(c);
+        }
+        Console.WriteLine($"Total: {conjunto.Count()}");
+    }
+}
